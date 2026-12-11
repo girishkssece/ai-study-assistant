@@ -74,7 +74,7 @@ exports.updateNote = async (req, res, next) => {
         const note = await Note.findOneAndUpdate(
             { _id: req.params.id, userId: req.user.id },
             { $set: { ...(title && { title }), ...(subject && { subject }), ...(content && { content }) } },
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
         if (!note) return res.status(404).json({ message: 'Note not found' });
         if (content) {

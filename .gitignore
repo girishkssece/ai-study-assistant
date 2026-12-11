@@ -4,3 +4,4 @@ dist/
 coverage/
 *.index
 uploads/
+.env.test

@@ -1,10 +1,15 @@
 const request = require('supertest');
 const app = require('../src/app');
 
-describe('GET /health', () => {
-  it('returns 200 ok', async () => {
-    const res = await request(app).get('/health');
-    expect(res.statusCode).toBe(200);
-    expect(res.body).toEqual({ status: 'ok' });
+describe('Health & 404', () => {
+  it('GET /api/health returns ok', async () => {
+    const res = await request(app).get('/api/health');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
+  });
+
+  it('unknown route returns 404', async () => {
+    const res = await request(app).get('/api/nope');
+    expect(res.status).toBe(404);
   });
 });

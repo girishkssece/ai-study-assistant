@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const protect = require('../middleware/auth');
 const c = require('../controllers/quizController');
 
