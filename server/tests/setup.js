@@ -17,7 +17,10 @@ beforeAll(async () => {
         throw new Error('Refusing to run: MONGO_TEST_URI must use the ai-study-test database');
     }
     // fail fast with a real error instead of a silent 30s timeout
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+    await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 10000,
+        driverInfo: { name: 'mongoose', version: mongoose.version },
+    });
 });
 
 afterEach(async () => {
